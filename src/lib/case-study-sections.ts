@@ -7,13 +7,14 @@ export type CaseStudySection = {
 export const DOMIS_SECTIONS: CaseStudySection[] = [
   { id: "hero", label: "Intro", number: "00" },
   { id: "overview", label: "Overview", number: "01" },
-  { id: "user-problem", label: "User problem", number: "02" },
-  { id: "challenge", label: "Challenge", number: "03" },
-  { id: "known", label: "The home", number: "04" },
-  { id: "address", label: "Address", number: "05" },
-  { id: "appliance", label: "Appliance", number: "06" },
-  { id: "report", label: "Report", number: "07" },
-  { id: "insights", label: "Insights", number: "08" },
+  { id: "users", label: "Users", number: "02" },
+  { id: "challenge", label: "Principle", number: "03" },
+  { id: "setup", label: "Home setup", number: "04" },
+  { id: "items", label: "Item capture", number: "05" },
+  { id: "tasks", label: "Tasks", number: "06" },
+  { id: "triage", label: "Triage", number: "07" },
+  { id: "results", label: "Results", number: "08" },
+  { id: "next", label: "Next", number: "09" },
 ];
 
 export const VIRDIO_SECTIONS: CaseStudySection[] = [
