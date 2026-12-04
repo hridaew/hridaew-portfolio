@@ -563,9 +563,9 @@ export function DomisCaseStudyBody() {
               <strong className="text-ink">
                 Accuracy against completion, and completion won.
               </strong>{" "}
-              In informal testing, Domis filled about 60 to 80 percent of
-              details correctly from a regular photo. The label was more
-              accurate, but it gave 0 percent when people could not find it.
+              From a plain photo, Domis filled 20 to 80 percent of details
+              correctly. That is up from 0 percent when the label can&rsquo;t be
+              found.
             </p>
           </div>
         </Reveal>
@@ -659,19 +659,19 @@ export function DomisCaseStudyBody() {
           <DomisQA
             items={[
               {
-                q: "Does the manager have to watch the whole video?",
+                q: "What if moments were key events, so the user doesn’t have to watch the whole video?",
                 a: "No. Domis marks the key moments, and tapping one jumps the video there.",
               },
               {
-                q: "How long can a video be?",
-                a: "A 90-second cap keeps uploads fast and processing costs down. Recording stops itself at 1:30.",
+                q: "We need a 90-second cap to keep uploads and processing costs down.",
+                a: "Recording stops itself at 1:30.",
               },
               {
-                q: "What if the tenant has no signal?",
+                q: "What happens if the tenant has no signal when they hit Send?",
                 a: "Send works offline. The report waits in the list and sends on its own.",
               },
               {
-                q: "Can people edit what Domis writes?",
+                q: "Are the AI-analyzed results editable by the user?",
                 a: "Yes. Everything lands in the regular task fields, so any of it can change before saving.",
               },
             ]}
@@ -791,10 +791,8 @@ export function DomisCaseStudyBody() {
           <DomisStats />
           <div className="site-body text-ink-muted">
             <p>
-              Required setup steps went from five to one. More than 200 homes
-              have been set up. Tasks created from video carry three times the
-              detail of typed ones. Each number shows something different: less
-              effort, early adoption, and richer tasks.
+              Setup steps went from five to one. More than 200 homes have been
+              set up. Task detail tripled.
             </p>
           </div>
         </Reveal>

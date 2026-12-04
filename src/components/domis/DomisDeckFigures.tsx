@@ -168,7 +168,7 @@ export function DomisLadder({
               <span className="type-headline text-ink">
                 {s.name}
                 {s.state === "now" ? (
-                  <span className="ddf-step-tag site-label">Shipped</span>
+                  <span className="ddf-step-tag site-label">Current</span>
                 ) : null}
                 {s.state === "future" ? (
                   <span className="ddf-step-tag ddf-step-tag-muted site-label">
@@ -189,9 +189,9 @@ export function DomisLadder({
 
 export function DomisStats() {
   const stats = [
-    { n: "5 → 1", label: "Required setup steps" },
+    { n: "5 → 1", label: "Setup steps" },
     { n: "200+", label: "Homes set up" },
-    { n: "3×", label: "More detail per task" },
+    { n: "3×", label: "Task detail" },
   ];
   return (
     <ul className="ddf-stats">
