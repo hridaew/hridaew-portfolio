@@ -14,6 +14,8 @@ type Shot = {
   width: number;
   height: number;
   label?: string;
+  /** Flex basis override, e.g. "48%" for a wide sketch beside a phone. */
+  basis?: string;
 };
 
 export function DomisShots({
@@ -24,8 +26,13 @@ export function DomisShots({
 }: {
   shots: Shot[];
   caption?: string;
-  /** phone: tall screens side by side. wide: laptop or desktop captures. mixed: phones beside one wide screen. */
-  variant?: "phone" | "wide" | "mixed";
+  /**
+   * phone: tall screens side by side.
+   * wide: one laptop or desktop capture.
+   * mixed: a phone beside a wide screen.
+   * row: wide captures side by side (stacks on small screens).
+   */
+  variant?: "phone" | "wide" | "mixed" | "row";
   hoverScale?: number;
 }) {
   return (
@@ -39,6 +46,7 @@ export function DomisShots({
                 "ddf-shot",
                 s.height > s.width ? "ddf-shot-tall" : "ddf-shot-wide"
               )}
+              style={s.basis ? { flexBasis: s.basis } : undefined}
             >
               <LightboxImage
                 src={`${BASE}/${s.src}`}
@@ -70,17 +78,14 @@ export function DomisUsers() {
     {
       who: "Homeowner",
       story: "I want to keep up with my home without knowing where to start.",
-      need: "Does not know what a home needs or when. Setup has to pay off before they will put time into it.",
     },
     {
       who: "Tenant",
       story: "When something breaks, I want to show it, not describe it.",
-      need: "A text message leads to back and forth with the manager. Tenants only report issues and never see the home’s tasks or items.",
     },
     {
       who: "Property manager",
       story: "I want to see what needs attention across all my places in one view.",
-      need: "Information is spread across texts and spreadsheets, for several homes at a distance.",
     },
   ];
   return (
@@ -89,7 +94,6 @@ export function DomisUsers() {
         <li key={u.who} className="ddf-user">
           <span className="site-label text-ink-subtle">{u.who}</span>
           <p className="type-headline text-ink">&ldquo;{u.story}&rdquo;</p>
-          <p className="site-body text-ink-muted">{u.need}</p>
         </li>
       ))}
     </ul>
@@ -127,26 +131,22 @@ export function DomisPrincipleTable() {
   );
 }
 
-/* ─── Questions from engineering, and the answers in the design ─── */
+/* ─── Numbered list (triage order) ─── */
 
-export function DomisQA({
-  items,
-}: {
-  items: { q: string; a: string }[];
-}) {
+export function DomisOrderList({ items }: { items: string[] }) {
   return (
-    <dl className="ddf-qa">
-      {items.map((it) => (
-        <div key={it.q} className="ddf-qa-item">
-          <dt className="site-body text-ink">{it.q}</dt>
-          <dd className="site-body text-ink-muted">{it.a}</dd>
-        </div>
+    <ol className="ddf-order">
+      {items.map((it, i) => (
+        <li key={it} className="ddf-order-item">
+          <span className="ddf-step-num type-body-medium">{i + 1}</span>
+          <span className="site-body text-ink">{it}</span>
+        </li>
       ))}
-    </dl>
+    </ol>
   );
 }
 
-/* ─── How much should Domis do? ─── */
+/* ─── Layers of automation ─── */
 
 export function DomisLadder({
   title,
@@ -163,17 +163,14 @@ export function DomisLadder({
       <ol className="ddf-ladder">
         {steps.map((s, i) => (
           <li key={s.name} className={cn("ddf-step", `ddf-step-${s.state}`)}>
-            <span className="ddf-step-num type-body-medium">{i + 1}</span>
+            <span className="ddf-step-num type-body-medium">
+              {s.state === "future" ? "?" : i + 1}
+            </span>
             <span className="ddf-step-body">
               <span className="type-headline text-ink">
                 {s.name}
                 {s.state === "now" ? (
-                  <span className="ddf-step-tag site-label">Current</span>
-                ) : null}
-                {s.state === "future" ? (
-                  <span className="ddf-step-tag ddf-step-tag-muted site-label">
-                    Not built
-                  </span>
+                  <span className="ddf-step-tag site-label">Today</span>
                 ) : null}
               </span>
               <span className="site-body text-ink-muted">{s.text}</span>
@@ -187,37 +184,13 @@ export function DomisLadder({
 
 /* ─── Results ─── */
 
-export function DomisStats() {
-  const stats = [
-    { n: "5 → 1", label: "Setup steps" },
-    { n: "200+", label: "Homes set up" },
-    { n: "3×", label: "Task detail" },
-  ];
+export function DomisStats({ stats }: { stats: { n: string; label: string }[] }) {
   return (
-    <ul className="ddf-stats">
+    <ul className="ddf-stats" style={{ ["--ddf-cols" as string]: stats.length }}>
       {stats.map((s) => (
         <li key={s.label} className="ddf-stat">
           <span className="type-h1 text-ink">{s.n}</span>
           <span className="site-label text-ink-subtle">{s.label}</span>
-        </li>
-      ))}
-    </ul>
-  );
-}
-
-/* ─── What the team said ─── */
-
-export function DomisQuotes() {
-  const quotes = [
-    "100% an a-ha moment type feature… for both tenant and landlord.",
-    "Honestly really cool and really useful! I’m really impressed how much it was able to figure out.",
-    "This is also something that would be cool to spotlight in an ad.",
-  ];
-  return (
-    <ul className="ddf-quotes">
-      {quotes.map((q) => (
-        <li key={q} className="ddf-quote">
-          <p className="type-body-lg text-ink">&ldquo;{q}&rdquo;</p>
         </li>
       ))}
     </ul>

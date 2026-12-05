@@ -3,12 +3,10 @@
 import "./domis-case-study.css";
 import { Reveal } from "@/components/Reveal";
 import { DomisMoreCards } from "@/components/domis/DomisMoreCards";
-import { DomisValueMultiply } from "@/components/domis/DomisValueMultiply";
 import {
   DomisLadder,
+  DomisOrderList,
   DomisPrincipleTable,
-  DomisQA,
-  DomisQuotes,
   DomisShots,
   DomisStats,
   DomisUsers,
@@ -19,7 +17,6 @@ import {
   ConsensusRunsPanel,
   DomisLiveFonts,
   HeroProductShot,
-  InspectionToTasksDemo,
   WebCreateHomeDemo,
 } from "@/components/domis/live";
 import { SITE_COLUMN } from "@/components/home/homeGrid";
@@ -43,13 +40,12 @@ export function DomisCaseStudyBody() {
               <div className="site-body text-ink-muted">
                 <p>
                   Domis is home and property maintenance with consumer-grade
-                  design. It helps people keep track of what needs fixing,
-                  what&rsquo;s about to break, and what is in their home.
+                  design. It keeps track of what needs fixing, what&rsquo;s
+                  about to break, and what is in the home.
                 </p>
                 <p>
-                  Homeowners use the mobile app. Property managers use Domis+,
-                  the web app for more than one property, and their tenants
-                  report issues from their phones.
+                  Homeowners use the mobile app. Property managers use Domis+ on
+                  the web, and their tenants report issues from their phones.
                 </p>
               </div>
             </div>
@@ -59,10 +55,8 @@ export function DomisCaseStudyBody() {
                 My role
               </p>
               <p className="site-body text-ink-muted">
-                I&rsquo;m the founding and only product designer at Domis, a
-                bootstrapped startup that works with an outsourced engineering
-                team. I lead the product side of the features I own, from first
-                prototype to production.
+                I joined as the Founding Product Designer and work on 0&rarr;1
+                design across mobile and web.
               </p>
             </div>
 
@@ -243,7 +237,7 @@ export function DomisCaseStudyBody() {
       <Reveal>
         <DomisShots
           variant="mixed"
-          caption="Domis on mobile for homeowners, and Domis+ on web for property managers."
+          caption="Domis on mobile, and Domis+ on the web."
           shots={[
             { src: "mobile-home.webp", alt: "Domis mobile home tab: tasks for one home and Domis Recommends", width: 858, height: 1752 },
             { src: "web-triage.webp", alt: "Domis+ web: tasks across all properties with a calendar and activity", width: 2522, height: 1518 },
@@ -260,18 +254,11 @@ export function DomisCaseStudyBody() {
           </p>
           <div className="site-body text-ink-muted">
             <p>
-              Three people, with three different problems. Each one has a part
-              of Domis built for them.
+              Three people with three different problems. Each one has a part of
+              Domis built for them.
             </p>
           </div>
           <DomisUsers />
-          <div className="site-body text-ink-muted">
-            <p>
-              For Domis as a business, Domis+ has to earn its price by handling
-              everything that comes with more than one property. None of that
-              works without reliable information going in.
-            </p>
-          </div>
         </Reveal>
       </section>
 
@@ -284,9 +271,8 @@ export function DomisCaseStudyBody() {
           </p>
           <div className="site-body text-ink-muted">
             <p>
-              Domis only works if it knows the home, but people don&rsquo;t
-              document their homes, and listing every room and appliance by hand
-              is tedious. So I designed every part of Domis around one
+              Domis only works if it knows the home, and nobody wants to type
+              their whole house into an app. Every part of Domis follows one
               principle:
             </p>
             <p className="font-medium text-ink">
@@ -294,17 +280,10 @@ export function DomisCaseStudyBody() {
               to take.
             </p>
           </div>
-          <figure className="dcs-ux-figure">
-            <div className="dud dud-board dvm-board">
-              <DomisValueMultiply />
-            </div>
-          </figure>
           <DomisPrincipleTable />
           <div className="site-body text-ink-muted">
             <p>
-              One small action from the person, and Domis fills in the rest. A
-              photo becomes a logged item, an address becomes a set-up home, and
-              a video becomes a task a manager can act on. Every detail stays
+              One small action, and Domis fills in the rest. Every detail stays
               editable.
             </p>
           </div>
@@ -321,69 +300,20 @@ export function DomisCaseStudyBody() {
           </p>
           <div className="site-body text-ink-muted">
             <p>
-              Setup is the first thing anyone does in Domis, and the first
-              place the principle gets tested.
+              Setup is the first thing anyone does in Domis. The first version
+              started from the one record most owners have, the inspection
+              report from when they bought the home. Domis read it, and people
+              reviewed what it found.
             </p>
             <p>
+              The report was often years out of date, so it couldn&rsquo;t be
+              the main way in.{" "}
               <strong className="text-ink">
-                Most owners have one record of their home: the inspection report
-                from when they bought it.
+                Now setup starts from an address.
               </strong>{" "}
-              The first version of setup started there. Upload the report,
-              Domis reads it, and you review what it found.
-            </p>
-            <p>
-              In interviews, people had lived in their homes long enough that
-              the report no longer described the house. The reader still pulls
-              useful structure, like spaces and core systems, so it stayed. It
-              just couldn&rsquo;t be the main way in.
+              Five required steps became one.
             </p>
           </div>
-        </Reveal>
-      </section>
-
-      <Reveal>
-        <figure className="dcs-figure">
-          <div className="dcs-media">
-            <InspectionToTasksDemo />
-          </div>
-          <figcaption className="dcs-caption site-body">
-            The report reader turns a long inspection report into spaces,
-            systems and tasks.
-          </figcaption>
-        </figure>
-      </Reveal>
-
-      <section className="dcs-col dcs-block">
-        <Reveal>
-          <p className="dcs-heading site-subheading text-ink">
-            Setup from an address
-          </p>
-          <div className="site-body text-ink-muted">
-            <p>
-              The new way in is the one thing every owner knows: their address.
-              I built a coded prototype in the Domis test lab that researches a
-              home from its address and records the source of each fact. Then I
-              worked through engineering&rsquo;s questions, and the answers
-              became the production design.
-            </p>
-          </div>
-          <DomisQA
-            items={[
-              {
-                q: "How will people know where each detail came from?",
-                a: "Each detail shows its source: a public record, a warranty or a file.",
-              },
-              {
-                q: "What if public records and their files disagree?",
-                a: "Domis asks instead of guessing, with one-tap answers.",
-              },
-              {
-                q: "Do people have to wait while the research runs?",
-                a: "No. The home saves right away and research continues in the background.",
-              },
-            ]}
-          />
         </Reveal>
       </section>
 
@@ -393,29 +323,21 @@ export function DomisCaseStudyBody() {
             <WebCreateHomeDemo />
           </div>
           <figcaption className="dcs-caption site-body">
-            Search for the address and finish. Domis fills in what it can.
+            Search for the address and finish. Domis fills in the rest.
           </figcaption>
         </figure>
       </Reveal>
 
       <section className="dcs-col dcs-block">
         <Reveal>
+          <p className="dcs-heading site-subheading text-ink">
+            Missing is better than wrong
+          </p>
           <div className="site-body text-ink-muted">
             <p>
-              Setup used to be five separate steps: name, address, rooms, core
-              systems and basic info. Now only the address is required. In
-              testing, the reaction was mostly positive, with some inaccuracies
-              because different homes pull data from different sources. That is
-              why everything is easy to edit.
-            </p>
-            <p>
-              <strong className="text-ink">
-                Missing is better than wrong.
-              </strong>{" "}
-              Three searches run separately, and a reviewer keeps only what
-              repeats. A value shows when at least two of three agree. With no
-              agreement, the field stays blank. The cost is a less complete
-              profile on day one.
+              Three searches run separately, and a reviewer keeps what repeats.
+              A value shows, with its source, when at least two of three agree.
+              With no agreement, the field stays blank.
             </p>
           </div>
         </Reveal>
@@ -427,26 +349,19 @@ export function DomisCaseStudyBody() {
             <ConsensusRunsPanel />
           </div>
           <figcaption className="dcs-caption site-body">
-            Agreement is a consistency check, not proof. Three runs can agree on
-            the same old listing, so every value shows its source and can be
-            edited.
+            Two of three runs agree, so the value shows. No agreement leaves the
+            field blank.
           </figcaption>
         </figure>
       </Reveal>
 
       <section className="dcs-col dcs-block">
         <Reveal>
-          <p className="dcs-heading site-subheading text-ink">
-            When Domis is not sure
-          </p>
           <div className="site-body text-ink-muted">
             <p>
-              The next version extends the same model to files people already
-              have. Instead of a confidence score, each detail is tied to where
-              it came from, so people can judge it themselves. When sources
-              disagree, Domis asks. Here the roof invoice says 2019 and public
-              records say 2012, and a water bill is addressed to a different
-              property. Anything left unanswered is not added.
+              The same rule applies to files people upload. Each detail links to
+              where it came from. When sources disagree, Domis asks instead of
+              guessing.
             </p>
           </div>
         </Reveal>
@@ -455,26 +370,12 @@ export function DomisCaseStudyBody() {
       <Reveal>
         <DomisShots
           variant="wide"
-          caption="Setup from files, in development. Two things to check, each with one-tap answers."
+          caption="The roof invoice says 2019 and public records say 2012, so Domis asks, with one-tap answers."
           shots={[
             { src: "setup-ambiguous.webp", alt: "Domis+ setup asks when the roof was replaced, 2019 or 2012, and whether a bill belongs to this home", width: 2522, height: 1518 },
           ]}
         />
       </Reveal>
-
-      <section className="dcs-col dcs-block">
-        <Reveal>
-          <DomisLadder
-            title="How far can setup go?"
-            steps={[
-              { name: "Manual", text: "Five required steps, all typed by hand.", state: "past" },
-              { name: "Assisted", text: "The inspection report helped, but was often out of date.", state: "past" },
-              { name: "Semi-automated", text: "The address is the one required step. Research fills the rest when sources agree.", state: "now" },
-              { name: "Fully automated", text: "Domis builds rooms, systems and items with no input. That means guessing at things people cannot easily check.", state: "future" },
-            ]}
-          />
-        </Reveal>
-      </section>
 
       {/* ─── Item capture ─── */}
       <hr className="dcs-rule" />
@@ -486,18 +387,16 @@ export function DomisCaseStudyBody() {
           </p>
           <div className="site-body text-ink-muted">
             <p>
-              Once a home exists, the next job is the things in it. Logged
-              appliances can be tagged in tasks and shared with pros.
+              Once a home exists, the next job is the things in it. The first
+              version asked people to scan the appliance label.
             </p>
             <p>
-              The first version asked people to scan the appliance label. People
-              liked taking a photo and logging an item, but they stopped after
-              three or four attempts.{" "}
               <strong className="text-ink">
-                In-home sessions showed why: people could not find the label, or
-                had to move the appliance to reach it.
+                In-home visits showed that people could not find the label, or had to move
+                the appliance to reach it.
               </strong>{" "}
-              They expected to point at the object and have Domis do the rest.
+              They expected to point the camera at the object and have Domis do
+              the rest.
             </p>
           </div>
         </Reveal>
@@ -506,42 +405,22 @@ export function DomisCaseStudyBody() {
       <Reveal>
         <DomisShots
           variant="phone"
-          caption="Version one: a sketch of the scanner, and the label scan that shipped in the soft launch."
+          caption="Version one: the scanner sketch, and the label scan."
           shots={[
-            { src: "item-sketch.jpg", alt: "Pencil sketch of the item scanner with capture prompts and a review step", width: 1648, height: 1704 },
-            { src: "item-v1-label.webp", alt: "Label scanner asking the person to find the model number tag", width: 858, height: 1752 },
+            { src: "item-sketch.jpg", alt: "Pencil sketch of the item scanner with capture prompts and a review step", width: 1648, height: 1704, basis: "52%" },
+            { src: "item-v1-label.webp", alt: "Label scanner asking the person to find the model number tag", width: 858, height: 1752, basis: "26%" },
           ]}
         />
       </Reveal>
 
       <section className="dcs-col dcs-block">
         <Reveal>
-          <p className="dcs-heading site-subheading text-ink">
-            Any photo works
-          </p>
           <div className="site-body text-ink-muted">
             <p>
-              I built a second prototype that reads the brand and model from a
-              plain photo and gathers manuals, maintenance and parts. These were
-              engineering&rsquo;s questions, and the answers in the design:
+              So the second version reads any photo of the appliance. No label
+              needed.
             </p>
           </div>
-          <DomisQA
-            items={[
-              {
-                q: "What if people can’t find the label?",
-                a: "No label is needed. Any photo of the appliance works.",
-              },
-              {
-                q: "What if there’s more than one thing in the shot?",
-                a: "Domis scans the main object and ignores the background.",
-              },
-              {
-                q: "What if it reads the brand or model wrong?",
-                a: "Every detail it fills stays editable.",
-              },
-            ]}
-          />
         </Reveal>
       </section>
 
@@ -561,11 +440,10 @@ export function DomisCaseStudyBody() {
           <div className="site-body text-ink-muted">
             <p>
               <strong className="text-ink">
-                Accuracy against completion, and completion won.
+                Completion over accuracy.
               </strong>{" "}
-              From a plain photo, Domis filled 20 to 80 percent of details
-              correctly. That is up from 0 percent when the label can&rsquo;t be
-              found.
+              A plain photo fills 20 to 80 percent of details correctly. A label
+              nobody can find fills none.
             </p>
           </div>
         </Reveal>
@@ -574,7 +452,7 @@ export function DomisCaseStudyBody() {
       <Reveal>
         <DomisShots
           variant="phone"
-          caption="A Smeg refrigerator logged from a kitchen photo, with brand, model, category and room filled in."
+          caption="A refrigerator logged from a kitchen photo, with brand, model, category and room filled in."
           shots={[
             { src: "user-homeowner.webp", alt: "Photo of a cream refrigerator with the item name filled in", width: 858, height: 1752 },
             { src: "item-filled.webp", alt: "Item sheet with brand, model, SKU and room filled in from the photo", width: 780, height: 2432 },
@@ -582,48 +460,27 @@ export function DomisCaseStudyBody() {
         />
       </Reveal>
 
-      <section className="dcs-col dcs-block">
-        <Reveal>
-          <DomisLadder
-            title="How much should Domis do?"
-            steps={[
-              { name: "Manual", text: "Type it in. The fallback that always works.", state: "past" },
-              { name: "Assisted", text: "Read the label. Most accurate, but people could not find it.", state: "past" },
-              { name: "Semi-automated", text: "Read any photo, one object at a time.", state: "now" },
-              { name: "Fully automated", text: "Scan a whole room from one panoramic photo and add every item.", state: "future" },
-            ]}
-          />
-        </Reveal>
-      </section>
-
       {/* ─── Task creation ─── */}
       <hr className="dcs-rule" />
 
       <section id="tasks" className="dcs-col dcs-block">
         <Reveal>
           <p className="dcs-heading site-chapter-heading text-ink">
-            Task creation
+            Video to task
           </p>
           <div className="site-body text-ink-muted">
             <p>
-              The home and its items now exist. The next input is problems, and
-              for rentals, problems come from tenants. Before Domis, tenants
-              texted their manager, and the manager typed the task by hand.
-            </p>
-            <p>
-              Tasks also build the home. Mention the fridge and the kitchen in a
-              task, and Domis creates the item and the space, linked to the
-              task. A sparse profile that grows with use is better than an empty
-              one nobody fills in.
+              With the home and its items in place, the next input is problems.
+              For rentals, problems come from tenants, usually as a text that
+              leads to back and forth with the manager.
             </p>
             <p>
               <strong className="text-ink">
-                To make the case for video to task, I built a working prototype.
+                Tenants film the problem and talk it through. Domis writes the
+                task.
               </strong>{" "}
-              A tenant films the problem and talks it through. Domis watches the
-              video, writes the title, picks key frames, tags the category and
-              room, and adds safety notes. It was an unstyled technical build,
-              and it got the feature approved, designed and into QA.
+              I built a working prototype to test the idea, then designed the
+              tenant and manager flows.
             </p>
           </div>
         </Reveal>
@@ -632,9 +489,9 @@ export function DomisCaseStudyBody() {
       <Reveal>
         <DomisShots
           variant="phone"
-          caption="The working prototype, and the shipped tenant design."
+          caption="The prototype, and the tenant flow: a short video becomes a task with a title, category, room and note."
           shots={[
-            { src: "video-prototype.jpg", alt: "Video to task prototype: Show Domis the problem, record a video", width: 848, height: 1608 },
+            { src: "video-prototype.webp", alt: "Video to task prototype: Show Domis the problem, record a video", width: 738, height: 1520 },
             { src: "user-tenant.webp", alt: "Tenant report: video of a leak under the sink, with the task Water leaking under kitchen sink written by Domis", width: 858, height: 1752 },
           ]}
         />
@@ -642,66 +499,25 @@ export function DomisCaseStudyBody() {
 
       <section className="dcs-col dcs-block">
         <Reveal>
-          <p className="dcs-heading site-subheading text-ink">
-            What the team said
-          </p>
-          <DomisQuotes />
           <div className="site-body text-ink-muted">
             <p>
-              From the design thread on the prototype, November 2026. Before
-              launch, the team also asked for safeguards on suggested steps,
-              such as no DIY steps for electrical work.
+              The manager reviews the report before it becomes a task. Domis
+              marks the key moments in the video, so nobody has to watch all of
+              it, and every line it wrote can be edited or removed.
             </p>
           </div>
-          <p className="dcs-heading site-subheading text-ink ddf-subhead-gap">
-            From prototype to production
-          </p>
-          <DomisQA
-            items={[
-              {
-                q: "What if moments were key events, so the user doesn’t have to watch the whole video?",
-                a: "No. Domis marks the key moments, and tapping one jumps the video there.",
-              },
-              {
-                q: "We need a 90-second cap to keep uploads and processing costs down.",
-                a: "Recording stops itself at 1:30.",
-              },
-              {
-                q: "What happens if the tenant has no signal when they hit Send?",
-                a: "Send works offline. The report waits in the list and sends on its own.",
-              },
-              {
-                q: "Are the AI-analyzed results editable by the user?",
-                a: "Yes. Everything lands in the regular task fields, so any of it can change before saving.",
-              },
-            ]}
-          />
         </Reveal>
       </section>
 
       <Reveal>
         <DomisShots
           variant="wide"
-          caption="The report lands in the manager’s list with the sender on the first line. Review opens the task with the video, its key moments and an editable note."
+          caption="Manager review: the tenant’s video, its key moments, and a note linked to each moment."
           shots={[
-            { src: "manager-inbox.webp", alt: "Domis+ task list with a new task from a tenant waiting for review", width: 2522, height: 1518 },
             { src: "manager-review.webp", alt: "Task review with the tenant video, key moment thumbnails and timestamped notes", width: 2522, height: 1518 },
           ]}
         />
       </Reveal>
-
-      <section className="dcs-col dcs-block">
-        <Reveal>
-          <DomisLadder
-            title="How much should Domis decide?"
-            steps={[
-              { name: "Manual", text: "Tenants text, and the manager types the task. Typing stays as the fallback under the camera.", state: "past" },
-              { name: "Assisted", text: "Video to task writes the task, and the manager reviews it.", state: "now" },
-              { name: "Fully automated", text: "Domis diagnoses and sends a pro on its own. It is only as good as the diagnosis, and a wrong one sends the wrong pro.", state: "future" },
-            ]}
-          />
-        </Reveal>
-      </section>
 
       {/* ─── Triage ─── */}
       <hr className="dcs-rule" />
@@ -713,20 +529,13 @@ export function DomisCaseStudyBody() {
           </p>
           <div className="site-body text-ink-muted">
             <p>
-              Everything so far is about getting reliable information in.
-              Triage is where it pays off across many homes, and where the
-              complexity is.
+              Everything so far gets reliable information in. Triage is where it
+              pays off, across many homes.
             </p>
             <p className="font-medium text-ink">
               &ldquo;I want to see what needs attention across all my places in
               one view, so I&rsquo;m not the one keeping it all in my
               head.&rdquo;
-            </p>
-            <p>
-              Our Domis+ research was with landlords who own a few homes, often
-              their own plus long-term rentals. They text their tenants, keep a
-              spreadsheet they find daunting, and handle maintenance at a
-              distance. They want one place for all of it.
             </p>
             <p>I explored three layouts.</p>
           </div>
@@ -735,8 +544,8 @@ export function DomisCaseStudyBody() {
 
       <Reveal>
         <DomisShots
-          variant="wide"
-          caption="One home at a time hides problems in other homes. Widgets per property are good for monitoring, but weaker for deciding what to do next. One list of tasks across homes, ordered by time, is built for getting today’s work done, so it won."
+          variant="row"
+          caption="One home at a time hides problems in other homes. Widgets show the health of each home, but not what to do next. One list of tasks across homes, ordered by time, is built for getting the day’s work done, so it won."
           shots={[
             { src: "layout-single.webp", alt: "Layout exploration: one home at a time", width: 1088, height: 683, label: "One home at a time" },
             { src: "layout-widgets.webp", alt: "Layout exploration: widgets per property", width: 1088, height: 683, label: "Widgets per property" },
@@ -752,19 +561,23 @@ export function DomisCaseStudyBody() {
           </p>
           <div className="site-body text-ink-muted">
             <p>
-              Reviews with property managers, owners and a handyman showed that
-              what comes first depends on each home and the people involved. So
-              Domis gives context and tools, and managers decide. The list puts
-              time-sensitive tasks first, then tasks that involve another
-              person, then core and emergency systems. Stars and filters let
-              managers change the view.
+              What comes first depends on the home and the people involved, so
+              Domis orders the list and gives managers the tools to change it.
             </p>
+          </div>
+          <DomisOrderList
+            items={[
+              "Time-sensitive",
+              "Involves another person",
+              "Core and emergency systems",
+              "Stars and filters",
+            ]}
+          />
+          <div className="site-body text-ink-muted">
             <p>
-              Each earlier part feeds this view. Setup means every property and
-              its systems exist from the address alone, so triage can sort by
-              core systems. Item capture means a task can name the actual
-              appliance. Tenant tasks arrive with frames and timestamps instead
-              of a vague text.
+              Each earlier part feeds this view. Setup gives every home its core
+              systems, item capture lets a task name the exact appliance, and
+              tenant reports arrive with video instead of a vague text.
             </p>
           </div>
         </Reveal>
@@ -773,7 +586,7 @@ export function DomisCaseStudyBody() {
       <Reveal>
         <DomisShots
           variant="wide"
-          caption="Triage across 100 properties: the leak reported today is at the top, with the tenant’s video ready to review."
+          caption="Triage across 100 properties."
           shots={[
             { src: "triage-100.webp", alt: "Domis+ all properties view with 100 homes, grouped in the sidebar, and one ordered task list", width: 2522, height: 1518 },
           ]}
@@ -788,13 +601,12 @@ export function DomisCaseStudyBody() {
           <p className="dcs-heading site-chapter-heading text-ink">
             Results
           </p>
-          <DomisStats />
-          <div className="site-body text-ink-muted">
-            <p>
-              Setup steps went from five to one. More than 200 homes have been
-              set up. Task detail tripled.
-            </p>
-          </div>
+          <DomisStats
+            stats={[
+              { n: "5 → 1", label: "Setup steps" },
+              { n: "200+", label: "Homes set up" },
+            ]}
+          />
         </Reveal>
       </section>
 
@@ -808,21 +620,21 @@ export function DomisCaseStudyBody() {
           </p>
           <div className="site-body text-ink-muted">
             <p>
-              Each layer of Domis rests on the one below. Manual fields are
-              still the fallback that always works. Label scanning and a basic
-              address setup were the first steps toward less typing. Today&rsquo;s
-              flows read a photo, an address or a video and fill in what they
-              can.
-            </p>
-            <p>
-              <strong className="text-ink">
-                The top is open on purpose.
-              </strong>{" "}
-              Scanning a whole room, building the whole home, or booking the fix
-              only become worth shipping when they are reliable enough not to
-              create cleanup work.
+              Each layer of Domis rests on the one below. The next layer, such
+              as scanning a whole room or booking the fix, is left open on
+              purpose. It is worth shipping only when it is reliable enough not
+              to create cleanup work.
             </p>
           </div>
+          <DomisLadder
+            title="Layers of Domis"
+            steps={[
+              { name: "Manual", text: "Type in every field. Still the fallback that always works.", state: "past" },
+              { name: "Semi-manual", text: "Scan a label, or start from an address.", state: "past" },
+              { name: "AI-accelerated smart flows", text: "A photo, an address or a video fills in what it can.", state: "now" },
+              { name: "Fully automated", text: "Open until it is reliable.", state: "future" },
+            ]}
+          />
         </Reveal>
       </section>
 

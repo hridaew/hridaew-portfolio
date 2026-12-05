@@ -23,10 +23,9 @@ export function DomisCaseStudyContent() {
 
                         <Reveal delay={0.2}>
                             <p className="type-body-lg max-w-[560px] text-ink-secondary">
-                                I&rsquo;m the Product Designer at Domis, a home
-                                maintenance platform that helps people understand
-                                their house and take care of it without the
-                                busywork getting in the way.
+                                I&rsquo;m the Founding Product Designer at Domis,
+                                a home and property maintenance platform for
+                                homeowners, tenants and property managers.
                             </p>
                         </Reveal>
 
@@ -58,13 +57,13 @@ export function DomisCaseStudyContent() {
                                     <span className="site-label text-ink-subtle case-study-meta-line-mb block text-left">
                                         Timeline
                                     </span>
-                                    2024 &mdash;
+                                    2024&ndash;now
                                 </div>
                             </div>
                         </Reveal>
                         <Reveal delay={0.35}>
                             <div className="flex flex-wrap case-study-grid-gap-dense">
-                                {["Consumer App", "AI", "0-to-1", "Shipped"].map(
+                                {["Mobile & Web", "AI", "0-to-1"].map(
                                     (tag) => (
                                         <span
                                             key={tag}

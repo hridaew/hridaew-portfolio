@@ -138,28 +138,6 @@
   }
 }
 
-/* Q and A */
-.domis-cs .ddf-qa {
-  margin: var(--dcs-step) 0 0;
-  display: flex;
-  flex-direction: column;
-  gap: 1.25rem;
-}
-
-.domis-cs .ddf-qa-item {
-  padding-left: 1rem;
-  border-left: 2px solid var(--dcs-line);
-}
-
-.domis-cs .ddf-qa-item dt {
-  font-weight: 500;
-  margin-bottom: 0.25rem;
-}
-
-.domis-cs .ddf-qa-item dd {
-  margin: 0;
-}
-
 /* Ladder */
 .domis-cs .ddf-ladder-wrap {
   margin: 3rem 0 0;
@@ -246,7 +224,7 @@
   padding: 0;
   margin: 0 0 var(--dcs-step);
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(var(--ddf-cols, 3), minmax(0, 1fr));
   gap: 1rem;
 }
 
@@ -265,25 +243,50 @@
   }
 }
 
-/* Quotes */
-.domis-cs .ddf-quotes {
-  list-style: none;
-  padding: 0;
-  margin: var(--dcs-step) 0;
-  display: flex;
-  flex-direction: column;
+
+/* Wide captures side by side */
+.domis-cs .ddf-stage-row .ddf-row {
+  align-items: flex-start;
   gap: 1rem;
 }
 
-.domis-cs .ddf-quote {
-  padding-left: 1rem;
-  border-left: 2px solid var(--dcs-media-bg);
+.domis-cs .ddf-stage-row .ddf-shot {
+  flex: 1 1 0;
 }
 
-.domis-cs .ddf-quote p {
-  margin: 0;
+.domis-cs .ddf-stage-row .ddf-shot img {
+  border-radius: 8px;
+  box-shadow: 0 6px 24px rgb(80 0 0 / 0.18);
 }
 
-.domis-cs .ddf-subhead-gap {
-  margin-top: 3.25rem;
+@media (max-width: 640px) {
+  .domis-cs .ddf-stage-row .ddf-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+/* Sketches get a white sheet so they read as paper */
+.domis-cs .ddf-shot img[src$="item-sketch.jpg"] {
+  border-radius: 10px;
+}
+
+/* Triage order */
+.domis-cs .ddf-order {
+  list-style: none;
+  padding: 0;
+  margin: var(--dcs-step) 0;
+  display: grid;
+  gap: 0.625rem;
+}
+
+.domis-cs .ddf-order-item {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+}
+
+.domis-cs .ddf-step-future .ddf-step-num {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--dcs-line);
 }

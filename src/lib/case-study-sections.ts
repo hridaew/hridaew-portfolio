@@ -11,7 +11,7 @@ export const DOMIS_SECTIONS: CaseStudySection[] = [
   { id: "challenge", label: "Principle", number: "03" },
   { id: "setup", label: "Home setup", number: "04" },
   { id: "items", label: "Item capture", number: "05" },
-  { id: "tasks", label: "Tasks", number: "06" },
+  { id: "tasks", label: "Video to task", number: "06" },
   { id: "triage", label: "Triage", number: "07" },
   { id: "results", label: "Results", number: "08" },
   { id: "next", label: "Next", number: "09" },
